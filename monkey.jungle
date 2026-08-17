@@ -1,1 +1,209 @@
 project.manifest = manifest.xml
+
+base.sourcePath = source/
+base.resourcePath = resources/common; resources/lang/eng
+
+base.lang.fre = resources/lang/fre
+
+res_syslt6 = resources/syslt6
+res_sysgt6 = resources/sysgt6
+
+# round-218x218.resourcePath      = $(base.resourcePath); resources/typefaces/round-218x218
+# round-240x240.resourcePath      = $(base.resourcePath); resources/typefaces/round-240x240
+# round-260x260.resourcePath      = $(base.resourcePath); resources/typefaces/round-260x260
+# round-280x280.resourcePath      = $(base.resourcePath); resources/typefaces/round-280x280
+# round-360x360.resourcePath      = $(base.resourcePath); resources/typefaces/round-360x360
+# round-390x390.resourcePath      = $(base.resourcePath); resources/typefaces/round-390x390
+# round-416x416.resourcePath      = $(base.resourcePath); resources/typefaces/round-416x416
+# round-454x454.resourcePath      = $(base.resourcePath); resources/typefaces/round-454x454
+
+# rectangle-320x360.resourcePath  = $(round-360x360.resourcePath)
+
+# Devices with unique resolution
+# fr55.resourcePath               = $(round-218x218.resourcePath)
+# venusq.resourcePath             = $(round-240x240.resourcePath)
+# venusqm.resourcePath            = $(round-240x240.resourcePath)
+# venusq2.resourcePath            = $(round-360x360.resourcePath)
+# venusq2m.resourcePath           = $(round-360x360.resourcePath)
+# venux1.resourcePath             = $(round-454x454.resourcePath)
+
+round-208x208.sourcePath        = $(base.sourcePath); include/round-208x208.mc
+round-218x218.sourcePath        = $(base.sourcePath); include/round-218x218.mc
+round-240x240.sourcePath        = $(base.sourcePath); include/round-240x240.mc
+round-260x260.sourcePath        = $(base.sourcePath); include/round-260x260.mc
+round-280x280.sourcePath        = $(base.sourcePath); include/round-280x280.mc
+round-360x360.sourcePath        = $(base.sourcePath); include/round-360x360.mc
+round-390x390.sourcePath        = $(base.sourcePath); include/round-390x390.mc
+round-416x416.sourcePath        = $(base.sourcePath); include/round-416x416.mc
+round-454x454.sourcePath        = $(base.sourcePath); include/round-454x454.mc
+rectangle-240x240.sourcePath    = $(base.sourcePath); include/rectangle-240x240.mc
+rectangle-320x360.sourcePath    = $(base.sourcePath); include/rectangle-320x360.mc
+rectangle-448x486.sourcePath    = $(base.sourcePath); include/rectangle-448x486.mc
+
+
+# Old devices
+d2delta.resourcePath                    = $(d2delta.resourcePath);                  $(res_syslt6)
+d2deltapx.resourcePath                  = $(d2deltapx.resourcePath);                $(res_syslt6)
+d2deltas.resourcePath                   = $(d2deltas.resourcePath);                 $(res_syslt6)
+descentmk1.resourcePath                 = $(descentmk1.resourcePath);               $(res_syslt6)
+descentmk2.resourcePath                 = $(descentmk2.resourcePath);               $(res_syslt6)
+descentmk2s.resourcePath                = $(descentmk2s.resourcePath);              $(res_syslt6)
+fenix5.resourcePath                     = $(fenix5.resourcePath);                   $(res_syslt6)
+fenix5plus.resourcePath                 = $(fenix5plus.resourcePath);               $(res_syslt6)
+fenix5s.resourcePath                    = $(fenix5s.resourcePath);                  $(res_syslt6)
+fenix5splus.resourcePath                = $(fenix5splus.resourcePath);              $(res_syslt6)
+fenix5x.resourcePath                    = $(fenix5x.resourcePath);                  $(res_syslt6)
+fenix5xplus.resourcePath                = $(fenix5xplus.resourcePath);              $(res_syslt6)
+fenixchronos.resourcePath               = $(fenixchronos.resourcePath);             $(res_syslt6)
+fr245.resourcePath                      = $(fr245.resourcePath);                    $(res_syslt6)
+fr245m.resourcePath                     = $(fr245m.resourcePath);                   $(res_syslt6)
+fr645.resourcePath                      = $(fr645.resourcePath);                    $(res_syslt6)
+fr645m.resourcePath                     = $(fr645m.resourcePath);                   $(res_syslt6)
+fr745.resourcePath                      = $(fr745.resourcePath);                    $(res_syslt6)
+fr935.resourcePath                      = $(fr935.resourcePath);                    $(res_syslt6)
+fr945.resourcePath                      = $(fr945.resourcePath);                    $(res_syslt6)
+
+d2air.resourcePath                      = $(d2air.resourcePath);                    $(res_syslt6)
+legacyherocaptainmarvel.resourcePath    = $(legacyherocaptainmarvel.resourcePath);  $(res_syslt6)
+legacyherofirstavenger.resourcePath     = $(legacyherofirstavenger.resourcePath);   $(res_syslt6)
+legacysagadarthvader.resourcePath       = $(legacysagadarthvader.resourcePath);     $(res_syslt6)
+legacysagarey.resourcePath              = $(legacysagarey.resourcePath);            $(res_syslt6)
+venu.resourcePath                       = $(venu.resourcePath);                     $(res_syslt6)
+venud.resourcePath                      = $(venud.resourcePath);                    $(res_syslt6)
+venusq.resourcePath                     = $(venusq.resourcePath);                   $(res_syslt6)
+venusqm.resourcePath                    = $(venusqm.resourcePath);                  $(res_syslt6)
+vivoactive3.resourcePath                = $(vivoactive3.resourcePath);              $(res_syslt6)
+vivoactive3m.resourcePath               = $(vivoactive3m.resourcePath);             $(res_syslt6)
+vivoactive3mlte.resourcePath            = $(vivoactive3mlte.resourcePath);          $(res_syslt6)
+vivoactive4.resourcePath                = $(vivoactive4.resourcePath);              $(res_syslt6)
+vivoactive4s.resourcePath               = $(vivoactive4s.resourcePath);             $(res_syslt6)
+
+# Modern devices
+d2mach1.resourcePath                    = $(d2mach1.resourcePath);                  $(res_sysgt6)
+descentg2.resourcePath                  = $(descentg2.resourcePath);                $(res_sysgt6)
+descentmk343mm.resourcePath             = $(descentmk343mm.resourcePath);           $(res_sysgt6)
+descentmk351mm.resourcePath             = $(descentmk351mm.resourcePath);           $(res_sysgt6)
+enduro.resourcePath                     = $(enduro.resourcePath);                   $(res_sysgt6)
+enduro3.resourcePath                    = $(enduro3.resourcePath);                  $(res_sysgt6)
+epix2.resourcePath                      = $(epix2.resourcePath);                    $(res_sysgt6)
+epix2pro42mm.resourcePath               = $(epix2pro42mm.resourcePath);             $(res_sysgt6)
+epix2pro47mm.resourcePath               = $(epix2pro47mm.resourcePath);             $(res_sysgt6)
+epix2pro51mm.resourcePath               = $(epix2pro51mm.resourcePath);             $(res_sysgt6)
+fenix6.resourcePath                     = $(fenix6.resourcePath);                   $(res_sysgt6)
+fenix6pro.resourcePath                  = $(fenix6pro.resourcePath);                $(res_sysgt6)
+fenix6s.resourcePath                    = $(fenix6s.resourcePath);                  $(res_sysgt6)
+fenix6spro.resourcePath                 = $(fenix6spro.resourcePath);               $(res_sysgt6)
+fenix6xpro.resourcePath                 = $(fenix6xpro.resourcePath);               $(res_sysgt6)
+fenix7.resourcePath                     = $(fenix7.resourcePath);                   $(res_sysgt6)
+fenix7pro.resourcePath                  = $(fenix7pro.resourcePath);                $(res_sysgt6)
+fenix7pronowifi.resourcePath            = $(fenix7pronowifi.resourcePath);          $(res_sysgt6)
+fenix7s.resourcePath                    = $(fenix7s.resourcePath);                  $(res_sysgt6)
+fenix7spro.resourcePath                 = $(fenix7spro.resourcePath);               $(res_sysgt6)
+fenix7x.resourcePath                    = $(fenix7x.resourcePath);                  $(res_sysgt6)
+fenix7xpro.resourcePath                 = $(fenix7xpro.resourcePath);               $(res_sysgt6)
+fenix7xpronowifi.resourcePath           = $(fenix7xpronowifi.resourcePath);         $(res_sysgt6)
+fenix843mm.resourcePath                 = $(fenix843mm.resourcePath);               $(res_sysgt6)
+fenix847mm.resourcePath                 = $(fenix847mm.resourcePath);               $(res_sysgt6)
+fenix8pro47mm.resourcePath              = $(fenix8pro47mm.resourcePath);            $(res_sysgt6)
+fenix8solar47mm.resourcePath            = $(fenix8solar47mm.resourcePath);          $(res_sysgt6)
+fenix8solar51mm.resourcePath            = $(fenix8solar51mm.resourcePath);          $(res_sysgt6)
+fenixe.resourcePath                     = $(fenixe.resourcePath);                   $(res_sysgt6)
+fr165.resourcePath                      = $(fr165.resourcePath);                    $(res_sysgt6)
+fr165m.resourcePath                     = $(fr165m.resourcePath);                   $(res_sysgt6)
+fr255.resourcePath                      = $(fr255.resourcePath);                    $(res_sysgt6)
+fr255m.resourcePath                     = $(fr255m.resourcePath);                   $(res_sysgt6)
+fr255s.resourcePath                     = $(fr255s.resourcePath);                   $(res_sysgt6)
+fr255sm.resourcePath                    = $(fr255sm.resourcePath);                  $(res_sysgt6)
+fr265.resourcePath                      = $(fr265.resourcePath);                    $(res_sysgt6)
+fr265s.resourcePath                     = $(fr265s.resourcePath);                   $(res_sysgt6)
+fr55.resourcePath                       = $(fr55.resourcePath);                     $(res_sysgt6)
+fr57042mm.resourcePath                  = $(fr57042mm.resourcePath);                $(res_sysgt6)
+fr57047mm.resourcePath                  = $(fr57047mm.resourcePath);                $(res_sysgt6)
+fr945lte.resourcePath                   = $(fr945lte.resourcePath);                 $(res_sysgt6)
+fr955.resourcePath                      = $(fr955.resourcePath);                    $(res_sysgt6)
+fr965.resourcePath                      = $(fr965.resourcePath);                    $(res_sysgt6)
+fr970.resourcePath                      = $(fr970.resourcePath);                    $(res_sysgt6)
+instinct3amoled45mm.resourcePath        = $(instinct3amoled45mm.resourcePath);      $(res_sysgt6)
+instinct3amoled50mm.resourcePath        = $(instinct3amoled50mm.resourcePath);      $(res_sysgt6)
+marq2.resourcePath                      = $(marq2.resourcePath);                    $(res_sysgt6)
+marq2aviator.resourcePath               = $(marq2aviator.resourcePath);             $(res_sysgt6)
+marqadventurer.resourcePath             = $(marqadventurer.resourcePath);           $(res_sysgt6)
+marqathlete.resourcePath                = $(marqathlete.resourcePath);              $(res_sysgt6)
+marqaviator.resourcePath                = $(marqaviator.resourcePath);              $(res_sysgt6)
+marqcaptain.resourcePath                = $(marqcaptain.resourcePath);              $(res_sysgt6)
+marqcommander.resourcePath              = $(marqcommander.resourcePath);            $(res_sysgt6)
+marqdriver.resourcePath                 = $(marqdriver.resourcePath);               $(res_sysgt6)
+marqexpedition.resourcePath             = $(marqexpedition.resourcePath);           $(res_sysgt6)
+marqgolfer.resourcePath                 = $(marqgolfer.resourcePath);               $(res_sysgt6)
+
+approachs50.resourcePath                = $(approachs50.resourcePath);              $(res_sysgt6)
+approachs7042mm.resourcePath            = $(approachs7042mm.resourcePath);          $(res_sysgt6)
+approachs7047mm.resourcePath            = $(approachs7047mm.resourcePath);          $(res_sysgt6)
+d2airx10.resourcePath                   = $(d2airx10.resourcePath);                 $(res_sysgt6)
+venu2.resourcePath                      = $(venu2.resourcePath);                    $(res_sysgt6)
+venu2plus.resourcePath                  = $(venu2plus.resourcePath);                $(res_sysgt6)
+venu2s.resourcePath                     = $(venu2s.resourcePath);                   $(res_sysgt6)
+venusq2.resourcePath                    = $(venusq2.resourcePath);                  $(res_sysgt6)
+venusq2m.resourcePath                   = $(venusq2m.resourcePath);                 $(res_sysgt6)
+venu3.resourcePath                      = $(venu3.resourcePath);                    $(res_sysgt6)
+venu3s.resourcePath                     = $(venu3s.resourcePath);                   $(res_sysgt6)
+venu441mm.resourcePath                  = $(venu441mm.resourcePath);                $(res_sysgt6)
+venu445mm.resourcePath                  = $(venu445mm.resourcePath);                $(res_sysgt6)
+venux1.resourcePath                     = $(venux1.resourcePath);                   $(res_sysgt6)
+vivoactive5.resourcePath                = $(vivoactive5.resourcePath);              $(res_sysgt6)
+vivoactive6.resourcePath                = $(vivoactive6.resourcePath);              $(res_sysgt6)
+
+
+
+# d2air.excludeAnnotations                        = sysgt6;
+
+# d2delta.excludeAnnotations                      = sysgt6;
+# d2deltapx.excludeAnnotations                    = sysgt6;
+# d2deltas.excludeAnnotations                     = sysgt6;
+# descentmk1.excludeAnnotations                   = sysgt6;
+# descentmk2.excludeAnnotations                   = sysgt6;
+# descentmk2s.excludeAnnotations                  = sysgt6;
+# fenix5.excludeAnnotations                       = sysgt6;
+# fenix5plus.excludeAnnotations                   = sysgt6;
+# fenix5s.excludeAnnotations                      = sysgt6;
+# fenix5splus.excludeAnnotations                  = sysgt6;
+# fenix5x.excludeAnnotations                      = sysgt6;
+# fenix5xplus.excludeAnnotations                  = sysgt6;
+# fenixchronos.excludeAnnotations                 = sysgt6;
+# fr245.excludeAnnotations                        = sysgt6;
+# fr245m.excludeAnnotations                       = sysgt6;
+# fr645.excludeAnnotations                        = sysgt6;
+# fr645m.excludeAnnotations                       = sysgt6;
+# fr745.excludeAnnotations                        = sysgt6;
+# fr935.excludeAnnotations                        = sysgt6;
+# fr945.excludeAnnotations                        = sysgt6;
+
+# legacyherocaptainmarvel.excludeAnnotations      = sysgt6;
+# legacyherofirstavenger.excludeAnnotations       = sysgt6;
+# legacysagadarthvader.excludeAnnotations         = sysgt6;
+# legacysagarey.excludeAnnotations                = sysgt6;
+# venu.excludeAnnotations                         = sysgt6;
+# venud.excludeAnnotations                        = sysgt6;
+# venusq.excludeAnnotations                       = sysgt6;
+# venusqm.excludeAnnotations                      = sysgt6;
+# vivoactive3.excludeAnnotations                  = sysgt6;
+# vivoactive3m.excludeAnnotations                 = sysgt6;
+# vivoactive3mlte.excludeAnnotations              = sysgt6;
+# vivoactive4.excludeAnnotations                  = sysgt6;
+# vivoactive4s.excludeAnnotations                 = sysgt6;
+
+# # Devices with 2 buttons layout
+# approachs50.excludeAnnotations                  = syslt6;
+# approachs7042mm.excludeAnnotations              = syslt6;
+# approachs7047mm.excludeAnnotations              = syslt6;
+# d2airx10.excludeAnnotations                     = syslt6;
+# venu2.excludeAnnotations                        = syslt6;
+# venu2plus.excludeAnnotations                    = syslt6;
+# venu2s.excludeAnnotations                       = syslt6;
+# venusq2.excludeAnnotations                      = syslt6;
+# venusq2m.excludeAnnotations                     = syslt6;
+# venu3.excludeAnnotations                        = syslt6;
+# venu3s.excludeAnnotations                       = syslt6;
+# venux1.excludeAnnotations                       = syslt6;
+# vivoactive5.excludeAnnotations                  = syslt6;
+# vivoactive6.excludeAnnotations                  = syslt6;
