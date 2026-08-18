@@ -4,6 +4,10 @@ import Toybox.WatchUi;
 
 class VelotafApp extends Application.AppBase {
 
+    static enum StorageKey {
+        SK_ROUTES,
+    }
+
     function initialize() {
         AppBase.initialize();
     }

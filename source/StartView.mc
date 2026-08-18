@@ -1,0 +1,76 @@
+import Toybox.Lang;
+import Toybox.WatchUi;
+import Toybox.Graphics;
+
+
+class StartView extends WatchUi.View {
+
+    public function initialize() {
+        View.initialize();
+    }
+
+    public function onLayout(dc as Dc) as Void {
+        setLayout([
+            // logo
+            new Bitmap({
+                :rezId  => Rez.Drawables.LauncherIcon,
+                :locX   => 0.45 * Screen.WIDTH,
+                :locY   => 0.20 * Screen.HEIGHT,
+            }),
+            
+            // title
+            new Text({
+                :text           => Rez.Strings.AppName,
+                // :color          => Graphics.COLOR_WHITE,
+                // :font           => Graphics.FONT_MEDIUM,
+                :justification  => Graphics.TEXT_JUSTIFY_CENTER,
+                :locX           => 0.50 * Screen.WIDTH,
+                :locY           => 0.35 * Screen.HEIGHT,
+            }),
+
+            // vertical carousel
+            new Text({
+                :text           => "⌃\n\n⌄",
+                // :color          => Graphics.COLOR_WHITE,
+                // :font           => Graphics.FONT_MEDIUM,
+                :justification  => Graphics.TEXT_JUSTIFY_CENTER,
+                :locX           => 0.50 * Screen.WIDTH,
+                :locY           => 0.60 * Screen.HEIGHT,
+            }),
+            new Text({
+                :justification  => Graphics.TEXT_JUSTIFY_CENTER,
+                :identifier     => :routeLabel,
+                :locX           => 0.50 * Screen.WIDTH,
+                :locY           => 0.65 * Screen.HEIGHT,
+            }),
+        ]);
+    }
+
+    public function onUpdate(dc as Dc) as Void {
+        View.onUpdate(dc);
+    }
+}
+
+
+class StartDelegate extends WatchUi.BehaviorDelegate {
+
+    private var view as StartView;
+
+    public function initialize(view as StartView) {
+        BehaviorDelegate.initialize();
+
+        self.view = view;
+    }
+
+    public function onPreviousPage() as Boolean {
+        return true;
+    }
+
+    public function onNextPage() as Boolean {
+        return true;
+    }
+
+    public function onSelect() as Boolean {
+        return true;
+    }
+}
