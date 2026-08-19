@@ -1,0 +1,5 @@
+<menu2 id="StopMenu">
+    <icon-menu-item id="resume"     label="@Strings.Resume"     icon="@Drawables.Start"/>
+    <icon-menu-item id="save"       label="@Strings.Save"       icon="@Drawables.Save"/>
+    <icon-menu-item id="discard"    label="@Strings.Discard"    icon="@Drawables.Delete"/>
+</menu2>

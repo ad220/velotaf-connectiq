@@ -1,3 +1,8 @@
 <drawables xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none" />
+
+    <bitmap id="Start"          filename="start.png"        scaleX="10%"    scaleRelativeTo="screen" dithering="none" automaticPalette="true"/>
+    <bitmap id="Save"           filename="save.png"         scaleX="10%"    scaleRelativeTo="screen" dithering="none" automaticPalette="true"/>
+    <bitmap id="Delete"         filename="delete.png"       scaleX="10%"    scaleRelativeTo="screen" dithering="none" automaticPalette="true"/>
+
 </drawables>
