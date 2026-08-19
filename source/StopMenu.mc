@@ -1,9 +1,10 @@
 import Toybox.Lang;
 import Toybox.WatchUi;
+import Toybox.Activity;
 import Toybox.ActivityRecording;
 
 
-class StopDelegate extends WatchUi.Menu2InputDelegate {
+class StopMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     private var session as ActivityRecording.Session;
     private var route as RouteManager.Route;
@@ -19,11 +20,14 @@ class StopDelegate extends WatchUi.Menu2InputDelegate {
         var id = item.getId();
         if (id==:resume) {
             session.start();
-            switchToView(new ActivityView(route), new ActivityDelegate(session), SLIDE_RIGHT);
+            switchToView(new ActivityView(route), new ActivityDelegate(session, route), SLIDE_RIGHT);
             return;
         }
 
         if (id==:save) {
+            var info = Activity.getActivityInfo();
+            if (route.distance == 0) { route.autoUpdate(info); }
+            route.updateTimes(info);
             session.save();
         } else {
             session.discard();

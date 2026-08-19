@@ -80,7 +80,7 @@ class ActivityView extends WatchUi.View {
         }
 
         (findDrawableById(:time) as Text)
-            .setText(RouteManager.formatTime(info.elapsedTime as Number));
+            .setText(RouteManager.formatTime(info.timerTime as Number));
     }
 
     public function onHide() as Void {
@@ -92,18 +92,31 @@ class ActivityView extends WatchUi.View {
 
 class ActivityDelegate extends WatchUi.BehaviorDelegate {
 
-    private var session as ActivityRecording.Session;
+    private var session as Session;
+    private var route as RouteManager.Route;
 
-    public function initialize(session as ActivityRecording.Session) {
+    public function initialize(session as Session, route as RouteManager.Route) {
         BehaviorDelegate.initialize();
 
         self.session = session;
+        self.route = route;
     }
 
     public function onSelect() as Boolean {
-        session.stop();
-        // open stop menu
-        return true;
+        return false;
+    }
+
+    public function onKey(keyEvent as KeyEvent) as Boolean {
+        if (keyEvent.getKey() == KEY_ENTER and keyEvent.getType() == PRESS_TYPE_ACTION) {
+            session.stop();
+            switchToView(
+                new Rez.Menus.StopMenu(),
+                new StopMenuDelegate(session, route),
+                SLIDE_LEFT
+            );
+            return true;
+        }
+        return false;
     }
 
     public function onBack() as Boolean {

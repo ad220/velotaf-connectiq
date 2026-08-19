@@ -74,12 +74,38 @@ module RouteManager {
 
             return formatDistance(distance);
         }
+
+        function autoUpdate(info as Activity.Info) as Void {
+            var value = info.elapsedDistance;
+            if (value == null) {
+                // TODO: error screen
+                return;
+            }
+            distance = value.toNumber();
+
+            value = info.totalAscent;
+            if (value != null) { elevation = value & 0xFFFF; }
+            value = info.totalDescent;
+            if (value != null) { elevation += value << 16; }
+        }
+
+        function updateTimes(info as Activity.Info) as Void {
+            var time = info.timerTime;
+            if (time == null) { return; } // TODO: error ?
+
+            if (time < personalBest or personalBest == 0) { personalBest = time; }
+            if (time < weeklyBest or weeklyBest == 0) { weeklyBest = time; }
+        }
     }
 
     function createRouteDraft() as Route {
         return new Route ([0, 0, 0, BIKE_ANY, -1 >> 1, -1 >> 1]);
     }
 
+    (:release)
+    var routes as Array<Route> = [];
+
+    (:debug)
     var routes as Array<Route> = [
         new Route([0, 4269, 0, BIKE_GRAVEL, 0, 0]),
         new Route([0x0180, 6942, 0, BIKE_ROAD, 0, 0]),

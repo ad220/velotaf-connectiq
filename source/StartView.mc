@@ -1,6 +1,7 @@
 import Toybox.Lang;
 import Toybox.WatchUi;
 import Toybox.Graphics;
+import Toybox.ActivityRecording;
 
 
 class StartView extends WatchUi.View {
@@ -88,6 +89,30 @@ class StartDelegate extends WatchUi.BehaviorDelegate {
     }
 
     public function onSelect() as Boolean {
+        return false;
+    }
+
+    public function onKey(keyEvent as KeyEvent) as Boolean {
+        if (keyEvent.getKey() != KEY_ENTER or keyEvent.getType() != PRESS_TYPE_ACTION) {
+            return false;
+        }
+
+        var route;
+        if (view.selected == RouteManager.routes.size()) {
+            route = RouteManager.createRouteDraft();
+            // TODO: launch edit screen
+        } else {
+            route = RouteManager.routes[view.selected];
+        }
+
+        var session = ActivityRecording.createSession({
+            :name       => "Vélotaf",
+            :sport      => Activity.SPORT_CYCLING,
+            :subSport   => route.bikeType as $.Toybox.Activity.SubSport,
+        });
+        session.start();
+
+        switchToView(new ActivityView(route), new ActivityDelegate(session, route), SLIDE_LEFT);
         return true;
     }
 }
