@@ -5,8 +5,12 @@ import Toybox.Graphics;
 
 class StartView extends WatchUi.View {
 
+    var selected as Number;
+
     public function initialize() {
         View.initialize();
+
+        self.selected = 0;
     }
 
     public function onLayout(dc as Dc) as Void {
@@ -47,6 +51,15 @@ class StartView extends WatchUi.View {
     }
 
     public function onUpdate(dc as Dc) as Void {
+        var routeLabel = findDrawableById(:routeLabel) as Text;
+
+        if (selected < RouteManager.routes.size()) {
+            routeLabel.setText(RouteManager.routes[selected].toString());
+        }
+        else {
+            routeLabel.setText(Rez.Strings.NewAuto);
+        }
+
         View.onUpdate(dc);
     }
 }
@@ -63,10 +76,14 @@ class StartDelegate extends WatchUi.BehaviorDelegate {
     }
 
     public function onPreviousPage() as Boolean {
+        view.selected += view.selected == 0 ? RouteManager.routes.size() : -1;
+        requestUpdate();
         return true;
     }
 
     public function onNextPage() as Boolean {
+        view.selected = (view.selected + 1) % (RouteManager.routes.size() + 1);
+        requestUpdate();
         return true;
     }
 
