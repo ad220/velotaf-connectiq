@@ -1,0 +1,8 @@
+<fonts>
+    <font id="Small"    filename="../fonts/bg_medium_24.fnt"    antialias="true" />
+    <font id="Medium"   filename="../fonts/bg_medium_28.fnt"    antialias="true" />
+    <font id="Large"    filename="../fonts/bg_ebold_36.fnt"     antialias="true" />
+    <font id="MonoS"    filename="../fonts/bgm_medium_26.fnt"   antialias="true" />
+    <!-- <font id="MonoM"    filename="../fonts/medium_fig.fnt"      antialias="true" /> -->
+    <font id="MonoL"    filename="../fonts/bgm_ebold_48.fnt"    antialias="true" />
+</fonts>

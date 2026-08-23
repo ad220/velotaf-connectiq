@@ -2,6 +2,7 @@ import Toybox.Lang;
 import Toybox.Activity;
 import Toybox.Application;
 import Toybox.WatchUi;
+import Toybox.Graphics;
 
 module RouteManager {
 
@@ -15,13 +16,12 @@ module RouteManager {
     typedef SerializedRoute as [Number, Number, Number, BikeType, Number, Number];
 
 
-    public enum RouteLabel {
+    public enum RouteDestination {
         ROUTE_WORK,
         ROUTE_BOULANGERIE,
         ROUTE_GROCERIES,
 
         ROUTE_RETURN,
-        ROUTE_LABEL_MAX     = ROUTE_RETURN,
     }
 
     const ROUTE_LABELS_TABLE as Array<String> = [
@@ -29,6 +29,12 @@ module RouteManager {
         WatchUi.loadResource(Rez.Strings.Boulangerie)   as String,
         WatchUi.loadResource(Rez.Strings.Groceries)     as String,
         WatchUi.loadResource(Rez.Strings.Return)        as String,
+    ];
+
+    const ROUTE_ICONS_TABLE as Array<BitmapResource> = [
+        WatchUi.loadResource(Rez.Drawables.Work)        as BitmapResource,
+        WatchUi.loadResource(Rez.Drawables.Croissant)   as BitmapResource,
+        WatchUi.loadResource(Rez.Drawables.Groceries)   as BitmapResource,
     ];
 
     class Route {
@@ -48,6 +54,7 @@ module RouteManager {
         var bikeType        as BikeType;
         var personalBest    as Number;
         var weeklyBest      as Number;
+        var icon            as BitmapResource?;
 
         function initialize(tuple as SerializedRoute) {
             self.id             = tuple[ID]             as Number;
@@ -57,6 +64,11 @@ module RouteManager {
             self.personalBest   = tuple[PERSONAL_BEST]  as Number;
             self.weeklyBest     = tuple[WEEKLY_BEST]    as Number;
             self.id             = id;
+
+            var destination = id & 0x7F;
+            if (destination >= 0 and destination < ROUTE_RETURN) {
+                icon = ROUTE_ICONS_TABLE[destination];
+            }
         }
 
         function toTuple() as SerializedRoute {
@@ -64,15 +76,19 @@ module RouteManager {
         }
 
         function toString() as String {
-            // var ret = ROUTE_LABELS_TABLE[id & 0x7F];
-            // if (id & 0x80)  { ret += ROUTE_LABELS_TABLE[ROUTE_RETURN]; }
+            var ret = ROUTE_LABELS_TABLE[id & 0x7F];
+            if (id & 0x80)  { ret += ROUTE_LABELS_TABLE[ROUTE_RETURN]; }
 
             // var idx = id >> 8;
-            // if (idx != 0)   { ret += idx.format(" (%d)"); }
+            // if (idx != 0)   { ret += " #" + (idx + 1); }
 
-            // return ret;
+            return ret;
+        }
 
-            return formatDistance(distance);
+        function formatSpecs() as String {
+            var ret = formatDistance(distance);
+            if (elevation != 0) { ret += " (D+ " + elevation & 0xFFFF + "m)"; }
+            return ret;
         }
 
         function autoUpdate(info as Activity.Info) as Void {
@@ -95,6 +111,47 @@ module RouteManager {
 
             if (time < personalBest or personalBest == 0) { personalBest = time; }
             if (time < weeklyBest or weeklyBest == 0) { weeklyBest = time; }
+
+            routes.remove(self);
+            routes = ([self] as Array<Route>).addAll(routes);
+        }
+
+        const ICON_SIZE = Screen.WIDTH * 0.18;
+
+        function drawIcon(dc as Dc, locX as Numeric, locY as Numeric) as Void {
+            // Draw route icon from (locX;locY) based on id and biketype
+
+            if      (bikeType == BIKE_MTB) {
+                dc.setColor(0x00AA55, Graphics.COLOR_TRANSPARENT);
+
+                dc.fillPolygon([
+                    [locX + 0.500 * ICON_SIZE, locY - 0.100 * ICON_SIZE],
+                    [locX + 1.100 * ICON_SIZE, locY + 0.500 * ICON_SIZE],
+                    [locX + 0.500 * ICON_SIZE, locY + 1.100 * ICON_SIZE],
+                    [locX - 0.100 * ICON_SIZE, locY + 0.500 * ICON_SIZE],
+                ] as Array<Point2D>);
+            }
+            else if (bikeType == BIKE_GRAVEL) {
+                dc.setColor(0xFFAA00, Graphics.COLOR_TRANSPARENT);
+                // dc.fillRoundedRectangle(locX, locY, ICON_SIZE, ICON_SIZE, 0.1 * ICON_SIZE);
+                
+                dc.fillPolygon([
+                    [locX + 0.500 * ICON_SIZE, locY - 0.077 * ICON_SIZE],
+                    [locX + 1.000 * ICON_SIZE, locY + 0.212 * ICON_SIZE],
+                    [locX + 1.000 * ICON_SIZE, locY + 0.788 * ICON_SIZE],
+                    [locX + 0.500 * ICON_SIZE, locY + 1.077 * ICON_SIZE],
+                    [locX + 0.000 * ICON_SIZE, locY + 0.788 * ICON_SIZE],
+                    [locX + 0.000 * ICON_SIZE, locY + 0.212 * ICON_SIZE],
+                ] as Array<Point2D>);
+            }
+            else if (bikeType == BIKE_ROAD) { // bikeType == ROAD or ANY
+                dc.setColor(0xFF0000, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(locX + ICON_SIZE / 2, locY + ICON_SIZE / 2, ICON_SIZE / 2);
+            }
+            
+            if (icon != null) {
+                dc.drawBitmap(locX - 0.046 * Screen.WIDTH + ICON_SIZE / 2, locY - 0.046 * Screen.WIDTH + ICON_SIZE / 2, icon);
+            }
         }
     }
 
@@ -102,14 +159,7 @@ module RouteManager {
         return new Route ([0, 0, 0, BIKE_ANY, -1 >> 1, -1 >> 1]);
     }
 
-    (:release)
     var routes as Array<Route> = [];
-
-    (:debug)
-    var routes as Array<Route> = [
-        new Route([0, 4269, 0, BIKE_GRAVEL, 0, 0]),
-        new Route([0x0180, 6942, 0, BIKE_ROAD, 0, 0]),
-    ];
 
     function loadRoutes() as Void {
         var store = Application.Storage.getValue(VelotafApp.SK_ROUTES) as Array?;

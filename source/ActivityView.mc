@@ -19,43 +19,49 @@ class ActivityView extends WatchUi.View {
 
     public function onLayout(dc as Dc) as Void {
         // var info = Activity.getActivityInfo();
+        var fontSmall   = loadResource(Rez.Fonts.Small) as FontReference;
+        var fontMedium  = loadResource(Rez.Fonts.Medium) as FontReference;
+        var fontLarge   = loadResource(Rez.Fonts.Large) as FontReference;
+        var fontMonoS   = loadResource(Rez.Fonts.MonoS) as FontReference;
+        var fontMonoM   = loadResource(Rez.Fonts.MonoM) as FontReference;
+        var fontMonoL   = loadResource(Rez.Fonts.MonoL) as FontReference;
 
         setLayout([
             // distance label
             new Text({
                 :identifier     => :distance,
-                :text           => route.distance.toString(),
-                :font           => Graphics.FONT_SMALL,
+                :text           => route.formatSpecs(),
+                :font           => fontMedium,
                 :justification  => Graphics.TEXT_JUSTIFY_CENTER,
                 :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.10 * Screen.HEIGHT,
+                :locY           => 0.34 * Screen.HEIGHT,
             }),
 
             // time label
             new Text({
                 :identifier     => :time,
-                :font           => Graphics.FONT_LARGE,
+                :font           => fontMonoL,
                 :justification  => Graphics.TEXT_JUSTIFY_CENTER,
                 :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.30 * Screen.HEIGHT,
+                :locY           => 0.48 * Screen.HEIGHT,
             }),
 
             // personal best
             new Text({
                 :text           => RouteManager.formatTimeAccurate(route.personalBest),
-                :font           => Graphics.FONT_TINY,
+                :font           => fontMonoS,
                 :justification  => Graphics.TEXT_JUSTIFY_CENTER,
                 :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.70 * Screen.HEIGHT,
+                :locY           => 0.72 * Screen.HEIGHT,
             }),
 
             // weekly best
             new Text({
                 :text           => RouteManager.formatTimeAccurate(route.weeklyBest),
-                :font           => Graphics.FONT_TINY,
+                :font           => fontMonoS,
                 :justification  => Graphics.TEXT_JUSTIFY_CENTER,
                 :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.80 * Screen.HEIGHT,
+                :locY           => 0.81 * Screen.HEIGHT,
             }),
         ]);
     }
@@ -68,19 +74,31 @@ class ActivityView extends WatchUi.View {
     }
 
     public function onUpdate(dc as Dc) as Void {
-        View.onUpdate(dc);
-
-        var info = Activity.getActivityInfo();
-
-        if (route.distance == 0) {
-            var distanceLabel = findDrawableById(:distance) as Text;
-            var distanceStr = RouteManager.formatDistance((info.elapsedDistance as Float).toNumber());
-
-            distanceLabel.setText(distanceStr);
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
         }
-
+        
+        var info = Activity.getActivityInfo() as Activity.Info;
+        
         (findDrawableById(:time) as Text)
             .setText(RouteManager.formatTime(info.timerTime as Number));
+            
+        if (route.distance == 0) {
+            var distance = info.elapsedDistance;
+
+            if (distance != null) {
+                distance = RouteManager.formatDistance(distance.toNumber());
+                (findDrawableById(:distance) as Text).setText(distance);
+            }
+
+        }
+
+        View.onUpdate(dc);
+
+        if (route.distance != 0) {
+            route.drawIcon(dc, 0.41 * Screen.WIDTH, 0.12 * Screen.HEIGHT);
+        }
+
     }
 
     public function onHide() as Void {

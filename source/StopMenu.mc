@@ -26,6 +26,8 @@ class StopMenuDelegate extends WatchUi.Menu2InputDelegate {
 
         if (id==:save) {
             var info = Activity.getActivityInfo();
+            if (info == null) { return; }
+
             if (route.distance == 0) { route.autoUpdate(info); }
             route.updateTimes(info);
             session.save();

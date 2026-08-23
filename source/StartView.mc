@@ -15,53 +15,82 @@ class StartView extends WatchUi.View {
     }
 
     public function onLayout(dc as Dc) as Void {
+        var fontSmall   = loadResource(Rez.Fonts.Small) as FontReference;
+        var fontMedium  = loadResource(Rez.Fonts.Medium) as FontReference;
+        var fontLarge   = loadResource(Rez.Fonts.Large) as FontReference;
+        var fontMonoS   = loadResource(Rez.Fonts.MonoS) as FontReference;
+        var fontMonoM   = loadResource(Rez.Fonts.MonoM) as FontReference;
+        var fontMonoL   = loadResource(Rez.Fonts.MonoL) as FontReference;
+
         setLayout([
             // logo
             new Bitmap({
-                :rezId  => Rez.Drawables.LauncherIcon,
-                :locX   => 0.45 * Screen.WIDTH,
-                :locY   => 0.20 * Screen.HEIGHT,
+                :rezId  => Rez.Drawables.Icon,
+                :locX   => 0.27 * Screen.WIDTH,
+                :locY   => 0.10 * Screen.HEIGHT,
             }),
             
             // title
             new Text({
                 :text           => Rez.Strings.AppName,
                 // :color          => Graphics.COLOR_WHITE,
-                // :font           => Graphics.FONT_MEDIUM,
+                :font           => fontMedium,
                 :justification  => Graphics.TEXT_JUSTIFY_CENTER,
-                :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.35 * Screen.HEIGHT,
+                :locX           => 0.56 * Screen.WIDTH,
+                :locY           => 0.11 * Screen.HEIGHT,
             }),
 
             // vertical carousel
-            new Text({
-                :text           => "⌃\n\n⌄",
-                // :color          => Graphics.COLOR_WHITE,
-                // :font           => Graphics.FONT_MEDIUM,
-                :justification  => Graphics.TEXT_JUSTIFY_CENTER,
-                :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.60 * Screen.HEIGHT,
+            new Bitmap({
+                :rezId  => Rez.Drawables.Up,
+                :locX   => 0.48 * Screen.WIDTH,
+                :locY   => 0.30 * Screen.HEIGHT,
+            }),
+            new Bitmap({
+                :rezId  => Rez.Drawables.Down,
+                :locX   => 0.48 * Screen.WIDTH,
+                :locY   => 0.90 * Screen.HEIGHT,
             }),
             new Text({
+                :font           => fontLarge,
                 :justification  => Graphics.TEXT_JUSTIFY_CENTER,
                 :identifier     => :routeLabel,
                 :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.65 * Screen.HEIGHT,
+                :locY           => 0.37 * Screen.HEIGHT,
+            }),
+            new Text({
+                :font           => fontSmall,
+                :justification  => Graphics.TEXT_JUSTIFY_CENTER,
+                :identifier     => :distanceLabel,
+                :locX           => 0.50 * Screen.WIDTH,
+                :locY           => 0.50 * Screen.HEIGHT,
             }),
         ]);
     }
 
     public function onUpdate(dc as Dc) as Void {
-        var routeLabel = findDrawableById(:routeLabel) as Text;
+        var routeLabel      = findDrawableById(:routeLabel) as Text;
+        var distanceLabel   = findDrawableById(:distanceLabel) as Text;
+        var routes = RouteManager.routes;
 
-        if (selected < RouteManager.routes.size()) {
-            routeLabel.setText(RouteManager.routes[selected].toString());
+
+        if (selected < routes.size()) {
+            routeLabel.setText(routes[selected].toString());
+            distanceLabel.setText(routes[selected].formatSpecs());
         }
         else {
             routeLabel.setText(Rez.Strings.NewAuto);
         }
 
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
+
         View.onUpdate(dc);
+
+        if (selected < routes.size()) {
+            routes[selected].drawIcon(dc, 0.41 * Screen.WIDTH, 0.64 * Screen.HEIGHT);
+        }
     }
 }
 

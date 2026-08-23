@@ -10,7 +10,7 @@ res_sysgt6 = resources/sysgt6
 
 # round-218x218.resourcePath      = $(base.resourcePath); resources/typefaces/round-218x218
 # round-240x240.resourcePath      = $(base.resourcePath); resources/typefaces/round-240x240
-# round-260x260.resourcePath      = $(base.resourcePath); resources/typefaces/round-260x260
+round-260x260.resourcePath      = $(base.resourcePath); resources/typefaces/round-260x260
 # round-280x280.resourcePath      = $(base.resourcePath); resources/typefaces/round-280x280
 # round-360x360.resourcePath      = $(base.resourcePath); resources/typefaces/round-360x360
 # round-390x390.resourcePath      = $(base.resourcePath); resources/typefaces/round-390x390
