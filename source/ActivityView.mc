@@ -19,11 +19,11 @@ class ActivityView extends WatchUi.View {
 
     public function onLayout(dc as Dc) as Void {
         // var info = Activity.getActivityInfo();
-        var fontSmall   = loadResource(Rez.Fonts.Small) as FontReference;
+        // var fontSmall   = loadResource(Rez.Fonts.Small) as FontReference;
         var fontMedium  = loadResource(Rez.Fonts.Medium) as FontReference;
-        var fontLarge   = loadResource(Rez.Fonts.Large) as FontReference;
+        // var fontLarge   = loadResource(Rez.Fonts.Large) as FontReference;
         var fontMonoS   = loadResource(Rez.Fonts.MonoS) as FontReference;
-        var fontMonoM   = loadResource(Rez.Fonts.MonoM) as FontReference;
+        // var fontMonoM   = loadResource(Rez.Fonts.MonoM) as FontReference;
         var fontMonoL   = loadResource(Rez.Fonts.MonoL) as FontReference;
 
         setLayout([
@@ -77,12 +77,12 @@ class ActivityView extends WatchUi.View {
         if (dc has :setAntiAlias) {
             dc.setAntiAlias(true);
         }
-        
+
         var info = Activity.getActivityInfo() as Activity.Info;
-        
+
         (findDrawableById(:time) as Text)
             .setText(RouteManager.formatTime(info.timerTime as Number));
-            
+
         if (route.distance == 0) {
             var distance = info.elapsedDistance;
 
@@ -95,10 +95,7 @@ class ActivityView extends WatchUi.View {
 
         View.onUpdate(dc);
 
-        if (route.distance != 0) {
-            route.drawIcon(dc, 0.41 * Screen.WIDTH, 0.12 * Screen.HEIGHT);
-        }
-
+        route.drawIcon(dc, 0.41 * Screen.WIDTH, 0.12 * Screen.HEIGHT);
     }
 
     public function onHide() as Void {

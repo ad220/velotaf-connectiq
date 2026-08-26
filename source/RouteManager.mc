@@ -7,11 +7,27 @@ import Toybox.Graphics;
 module RouteManager {
 
     enum BikeType {
-        BIKE_ANY        = Activity.SUB_SPORT_GENERIC,
-        BIKE_ROAD       = Activity.SUB_SPORT_ROAD,
-        BIKE_MTB        = Activity.SUB_SPORT_MOUNTAIN,
-        BIKE_GRAVEL     = Activity.SUB_SPORT_GRAVEL_CYCLING,
+        BIKE_ANY,
+        BIKE_ROAD,
+        BIKE_MTB,
+        BIKE_GRAVEL,
+
+        BIKE_END,
     }
+
+    const BIKE_ACTIVITY_TABLE = [
+        Activity.SUB_SPORT_GENERIC,
+        Activity.SUB_SPORT_ROAD,
+        Activity.SUB_SPORT_MOUNTAIN,
+        Activity.SUB_SPORT_GRAVEL_CYCLING,
+    ];
+
+    const BIKE_LABELS_TABLE = [
+        Rez.Strings.BikeAny,
+        Rez.Strings.Road,
+        Rez.Strings.MTB,
+        Rez.Strings.Gravel,
+    ];
 
     typedef SerializedRoute as [Number, Number, Number, BikeType, Number, Number];
 
@@ -85,6 +101,30 @@ module RouteManager {
             return ret;
         }
 
+        function setDestination(dest as Number) as Void {
+            var id;
+            var max = 0;
+            for (var i=0; i<routes.size(); i++) {
+                id = routes[i].id;
+                if (id & 0xFF == dest and id & 0xFFFFFF00 > max) {
+                    max = id & 0xFFFFFF00;
+                }
+            }
+            self.id = dest + max + 0x100;
+        }
+
+        function setDistance(meters as Number) as Void {
+            self.distance = meters;
+        }
+
+        function setAscent(meters as Number) as Void {
+            self.elevation ^= (elevation ^ meters) & 0xFFFF;
+        }
+
+        function setDescent(meters as Number) as Void {
+            self.elevation ^= (elevation ^ (meters << 16)) & 0xFFFF0000;
+        }
+
         function formatSpecs() as String {
             var ret = formatDistance(distance);
             if (elevation != 0) { ret += " (D+ " + elevation & 0xFFFF + "m)"; }
@@ -100,9 +140,9 @@ module RouteManager {
             distance = value.toNumber();
 
             value = info.totalAscent;
-            if (value != null) { elevation = value & 0xFFFF; }
+            if (value != null) { elevation = value.toNumber() & 0xFFFF; }
             value = info.totalDescent;
-            if (value != null) { elevation += value << 16; }
+            if (value != null) { elevation += value.toNumber() << 16; }
         }
 
         function updateTimes(info as Activity.Info) as Void {
@@ -112,6 +152,10 @@ module RouteManager {
             if (time < personalBest or personalBest == 0) { personalBest = time; }
             if (time < weeklyBest or weeklyBest == 0) { weeklyBest = time; }
 
+            stackUp();
+        }
+
+        function stackUp() as Void {
             routes.remove(self);
             routes = ([self] as Array<Route>).addAll(routes);
         }
@@ -134,7 +178,7 @@ module RouteManager {
             else if (bikeType == BIKE_GRAVEL) {
                 dc.setColor(0xFFAA00, Graphics.COLOR_TRANSPARENT);
                 // dc.fillRoundedRectangle(locX, locY, ICON_SIZE, ICON_SIZE, 0.1 * ICON_SIZE);
-                
+
                 dc.fillPolygon([
                     [locX + 0.500 * ICON_SIZE, locY - 0.077 * ICON_SIZE],
                     [locX + 1.000 * ICON_SIZE, locY + 0.212 * ICON_SIZE],
@@ -148,7 +192,7 @@ module RouteManager {
                 dc.setColor(0xFF0000, Graphics.COLOR_TRANSPARENT);
                 dc.fillCircle(locX + ICON_SIZE / 2, locY + ICON_SIZE / 2, ICON_SIZE / 2);
             }
-            
+
             if (icon != null) {
                 dc.drawBitmap(locX - 0.046 * Screen.WIDTH + ICON_SIZE / 2, locY - 0.046 * Screen.WIDTH + ICON_SIZE / 2, icon);
             }
@@ -156,7 +200,7 @@ module RouteManager {
     }
 
     function createRouteDraft() as Route {
-        return new Route ([0, 0, 0, BIKE_ANY, -1 >> 1, -1 >> 1]);
+        return new Route ([0, 0, 0, BIKE_ANY, 0, 0]);
     }
 
     var routes as Array<Route> = [];

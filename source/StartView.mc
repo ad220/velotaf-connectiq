@@ -19,7 +19,7 @@ class StartView extends WatchUi.View {
         var fontMedium  = loadResource(Rez.Fonts.Medium) as FontReference;
         var fontLarge   = loadResource(Rez.Fonts.Large) as FontReference;
         var fontMonoS   = loadResource(Rez.Fonts.MonoS) as FontReference;
-        var fontMonoM   = loadResource(Rez.Fonts.MonoM) as FontReference;
+        // var fontMonoM   = loadResource(Rez.Fonts.MonoM) as FontReference;
         var fontMonoL   = loadResource(Rez.Fonts.MonoL) as FontReference;
 
         setLayout([
@@ -126,18 +126,20 @@ class StartDelegate extends WatchUi.BehaviorDelegate {
             return false;
         }
 
-        var route;
         if (view.selected == RouteManager.routes.size()) {
-            route = RouteManager.createRouteDraft();
-            // TODO: launch edit screen
-        } else {
-            route = RouteManager.routes[view.selected];
+            var route = RouteManager.createRouteDraft();
+            route.distance = -1;
+            var dlgt = new FormMenu.FormDelegate(route);
+            switchToView(dlgt.getMenu(), dlgt, SLIDE_LEFT);
+            return true;
         }
+
+        var route = RouteManager.routes[view.selected];
 
         var session = ActivityRecording.createSession({
             :name       => "Vélotaf",
             :sport      => Activity.SPORT_CYCLING,
-            :subSport   => route.bikeType as $.Toybox.Activity.SubSport,
+            :subSport   => RouteManager.BIKE_ACTIVITY_TABLE[route.bikeType],
         });
         session.start();
 

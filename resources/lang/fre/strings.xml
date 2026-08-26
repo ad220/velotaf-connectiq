@@ -1,14 +1,32 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
-   
+
     <string id="NewAuto">Nouveau (Auto / Sat)</string>
-   
+
     <string id="Resume">Reprendre</string>
     <string id="Save">Enregistrer</string>
     <string id="Discard">Abandonner</string>
+
+    <!-- Form titles -->
+    <!-- $$$ Large -->
+    <string id="Destination">Destination</string>
+    <string id="ReturnConfirm">Trajet\nretour?</string>
+    <string id="BikeType">Type\nde vélo</string>
+    <string id="DistanceConfirm">Modifier\nles distances ?</string>
+    <string id="Distance">Distance</string>
+
+    <!-- Form entries -->
+    <!-- $$$ Medium -->
+    <string id="Yes">Oui</string>
+    <string id="No">Non</string>
 
     <string id="Work">Travail</string>
     <string id="Boulangerie">Boulangerie</string>
     <string id="Groceries">Courses</string>
     <string id="Return"> (retour)</string>
+
+    <string id="BikeAny">Cyclisme (tout)</string>
+    <string id="Road">Route</string>
+    <string id="MTB">VTT</string>
+    <string id="Gravel">Gravel</string>
 
 </strings>

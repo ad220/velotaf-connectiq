@@ -3,14 +3,35 @@
     <string id="AppName" translatable="false">Vélotaf</string>
 
     <string id="NewAuto">New (Auto / Sat)</string>
-    
+
     <string id="Resume">Resume</string>
     <string id="Save">Save</string>
     <string id="Discard">Discard</string>
+
+    <!-- Form titles -->
+    <!-- $$$ Large -->
+    <string id="Destination">Destination</string>
+    <string id="ReturnConfirm">Return\ntrip?</string>
+    <string id="BikeType">Bike Type</string>
+    <string id="DistanceConfirm">Edit\ndistances?</string>
+    <string id="Distance">Distance</string>
+
+    <string id="Ascent"     translatable="false">D+</string>
+    <string id="Descent"    translatable="false">D-</string>
+
+    <!-- Form entries -->
+    <!-- $$$ Medium -->
+    <string id="Yes">Yes</string>
+    <string id="No">No</string>
 
     <string id="Work">Work</string>
     <string id="Boulangerie">Bakery</string>
     <string id="Groceries">Groceries</string>
     <string id="Return"> (return)</string>
+
+    <string id="BikeAny">Cycling (any)</string>
+    <string id="Road">Road</string>
+    <string id="MTB">MTB</string>
+    <string id="Gravel">Gravel</string>
 
 </strings>
