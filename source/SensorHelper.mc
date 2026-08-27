@@ -5,8 +5,10 @@ import Toybox.Position;
 
 module SensorHelper {
 
+    var locationStatus as Boolean = false;
+
     (:sysgt6 :inline)
-    function enableHR(session as ActivityRecording.Session) as Void {
+    function enableHR() as Void {
         $.Toybox.Sensor.enableSensorType(Sensor.SENSOR_HEARTRATE);
     }
 
@@ -35,11 +37,13 @@ module SensorHelper {
             },
             null
         );
+        locationStatus = true;
     }
 
     (:syslt6)
     function enableLocation() as Void {
         Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, null);
+        locationStatus = false;
     }
 
     function disableLocation() as Void {

@@ -2,11 +2,13 @@ import Toybox.Lang;
 import Toybox.WatchUi;
 import Toybox.Graphics;
 import Toybox.ActivityRecording;
+import Toybox.Timer;
 
 
 class StartView extends WatchUi.View {
 
     var selected as Number;
+    var timer as Timer.Timer?;
 
     public function initialize() {
         View.initialize();
@@ -18,9 +20,6 @@ class StartView extends WatchUi.View {
         var fontSmall   = loadResource(Rez.Fonts.Small) as FontReference;
         var fontMedium  = loadResource(Rez.Fonts.Medium) as FontReference;
         var fontLarge   = loadResource(Rez.Fonts.Large) as FontReference;
-        var fontMonoS   = loadResource(Rez.Fonts.MonoS) as FontReference;
-        // var fontMonoM   = loadResource(Rez.Fonts.MonoM) as FontReference;
-        var fontMonoL   = loadResource(Rez.Fonts.MonoL) as FontReference;
 
         setLayout([
             // logo
@@ -77,9 +76,18 @@ class StartView extends WatchUi.View {
         if (selected < routes.size()) {
             routeLabel.setText(routes[selected].toString());
             distanceLabel.setText(routes[selected].formatSpecs());
+
+            onHide();
         }
         else {
             routeLabel.setText(Rez.Strings.NewAuto);
+            distanceLabel.setText("GPS");
+            
+            if (timer == null) {
+                SensorHelper.enableLocation();
+                timer = new Timer.Timer();
+                timer.start(new Method(WatchUi, :requestUpdate), 1000, true);
+            }
         }
 
         if (dc has :setAntiAlias) {
@@ -90,6 +98,18 @@ class StartView extends WatchUi.View {
 
         if (selected < routes.size()) {
             routes[selected].drawIcon(dc, 0.41 * Screen.WIDTH, 0.64 * Screen.HEIGHT);
+        } else {
+            var loc = Position.getInfo();
+            dc.drawRoundedRectangle(0.4175 * Screen.WIDTH, 0.64 * Screen.HEIGHT, 0.165 * Screen.WIDTH, 0.05 * Screen.HEIGHT, 0.025 * Screen.WIDTH);
+            dc.fillRoundedRectangle(0.4300 * Screen.WIDTH, 0.65 * Screen.HEIGHT, 0.035 * Screen.WIDTH * loc.accuracy, 0.03 * Screen.HEIGHT, 0.02 * Screen.WIDTH);
+        }
+    }
+
+    public function onHide() as Void {
+        if (timer != null) {
+            timer.stop();
+            timer = null;
+            SensorHelper.disableLocation();
         }
     }
 }
@@ -127,8 +147,15 @@ class StartDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (view.selected == RouteManager.routes.size()) {
+            var timer = view.timer;
+            if (timer != null) {
+                timer.stop();
+                view.timer = null;
+            }
+
             var route = RouteManager.createRouteDraft();
             route.distance = -1;
+
             var dlgt = new FormMenu.FormDelegate(route);
             switchToView(dlgt.getMenu(), dlgt, SLIDE_LEFT);
             return true;
@@ -141,6 +168,17 @@ class StartDelegate extends WatchUi.BehaviorDelegate {
             :sport      => Activity.SPORT_CYCLING,
             :subSport   => RouteManager.BIKE_ACTIVITY_TABLE[route.bikeType],
         });
+
+        if (route.distance != 0) {
+            var distance = session.createField("distance", 0, FitContributor.DATA_TYPE_UINT32,
+                {:mesgType => FitContributor.MESG_TYPE_SESSION, :units => "m", :nativeNum => 9});
+            distance.setData(route.distance);
+        }
+        else {
+            SensorHelper.enableLocation();
+        }
+
+        SensorHelper.enableHR();
         session.start();
 
         switchToView(new ActivityView(route), new ActivityDelegate(session, route), SLIDE_LEFT);

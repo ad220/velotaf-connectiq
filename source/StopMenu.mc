@@ -33,6 +33,10 @@ class StopMenuDelegate extends WatchUi.Menu2InputDelegate {
         } else {
             session.discard();
         }
+
+        SensorHelper.disableHR();
+        SensorHelper.disableLocation();
+        
         var view = new StartView();
         switchToView(view, new StartDelegate(view), SLIDE_LEFT);
     }
