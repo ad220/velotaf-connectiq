@@ -2,6 +2,7 @@ project.manifest = manifest.xml
 
 base.sourcePath = source/
 base.resourcePath = resources/common; resources/lang/eng
+base.excludeAnnotations = syslt6
 
 base.lang.fre = resources/lang/fre
 
@@ -155,42 +156,42 @@ vivoactive6.resourcePath                = $(vivoactive6.resourcePath);          
 
 
 
-# d2air.excludeAnnotations                        = sysgt6;
+d2air.excludeAnnotations                        = sysgt6
 
-# d2delta.excludeAnnotations                      = sysgt6;
-# d2deltapx.excludeAnnotations                    = sysgt6;
-# d2deltas.excludeAnnotations                     = sysgt6;
-# descentmk1.excludeAnnotations                   = sysgt6;
-# descentmk2.excludeAnnotations                   = sysgt6;
-# descentmk2s.excludeAnnotations                  = sysgt6;
-# fenix5.excludeAnnotations                       = sysgt6;
-# fenix5plus.excludeAnnotations                   = sysgt6;
-# fenix5s.excludeAnnotations                      = sysgt6;
-# fenix5splus.excludeAnnotations                  = sysgt6;
-# fenix5x.excludeAnnotations                      = sysgt6;
-# fenix5xplus.excludeAnnotations                  = sysgt6;
-# fenixchronos.excludeAnnotations                 = sysgt6;
-# fr245.excludeAnnotations                        = sysgt6;
-# fr245m.excludeAnnotations                       = sysgt6;
-# fr645.excludeAnnotations                        = sysgt6;
-# fr645m.excludeAnnotations                       = sysgt6;
-# fr745.excludeAnnotations                        = sysgt6;
-# fr935.excludeAnnotations                        = sysgt6;
-# fr945.excludeAnnotations                        = sysgt6;
+d2delta.excludeAnnotations                      = sysgt6
+d2deltapx.excludeAnnotations                    = sysgt6
+d2deltas.excludeAnnotations                     = sysgt6
+descentmk1.excludeAnnotations                   = sysgt6
+descentmk2.excludeAnnotations                   = sysgt6
+descentmk2s.excludeAnnotations                  = sysgt6
+fenix5.excludeAnnotations                       = sysgt6
+fenix5plus.excludeAnnotations                   = sysgt6
+fenix5s.excludeAnnotations                      = sysgt6
+fenix5splus.excludeAnnotations                  = sysgt6
+fenix5x.excludeAnnotations                      = sysgt6
+fenix5xplus.excludeAnnotations                  = sysgt6
+fenixchronos.excludeAnnotations                 = sysgt6
+fr245.excludeAnnotations                        = sysgt6
+fr245m.excludeAnnotations                       = sysgt6
+fr645.excludeAnnotations                        = sysgt6
+fr645m.excludeAnnotations                       = sysgt6
+fr745.excludeAnnotations                        = sysgt6
+fr935.excludeAnnotations                        = sysgt6
+fr945.excludeAnnotations                        = sysgt6
 
-# legacyherocaptainmarvel.excludeAnnotations      = sysgt6;
-# legacyherofirstavenger.excludeAnnotations       = sysgt6;
-# legacysagadarthvader.excludeAnnotations         = sysgt6;
-# legacysagarey.excludeAnnotations                = sysgt6;
-# venu.excludeAnnotations                         = sysgt6;
-# venud.excludeAnnotations                        = sysgt6;
-# venusq.excludeAnnotations                       = sysgt6;
-# venusqm.excludeAnnotations                      = sysgt6;
-# vivoactive3.excludeAnnotations                  = sysgt6;
-# vivoactive3m.excludeAnnotations                 = sysgt6;
-# vivoactive3mlte.excludeAnnotations              = sysgt6;
-# vivoactive4.excludeAnnotations                  = sysgt6;
-# vivoactive4s.excludeAnnotations                 = sysgt6;
+legacyherocaptainmarvel.excludeAnnotations      = sysgt6
+legacyherofirstavenger.excludeAnnotations       = sysgt6
+legacysagadarthvader.excludeAnnotations         = sysgt6
+legacysagarey.excludeAnnotations                = sysgt6
+venu.excludeAnnotations                         = sysgt6
+venud.excludeAnnotations                        = sysgt6
+venusq.excludeAnnotations                       = sysgt6
+venusqm.excludeAnnotations                      = sysgt6
+vivoactive3.excludeAnnotations                  = sysgt6
+vivoactive3m.excludeAnnotations                 = sysgt6
+vivoactive3mlte.excludeAnnotations              = sysgt6
+vivoactive4.excludeAnnotations                  = sysgt6
+vivoactive4s.excludeAnnotations                 = sysgt6
 
 # # Devices with 2 buttons layout
 # approachs50.excludeAnnotations                  = syslt6;

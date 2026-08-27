@@ -29,6 +29,8 @@ class VelotafApp extends Application.AppBase {
 
     // onStop() is called when your application is exiting
     function onStop(state as Dictionary?) as Void {
+        SensorHelper.disableHR();
+        SensorHelper.disableLocation();
         RouteManager.storeRoutes();
     }
 
