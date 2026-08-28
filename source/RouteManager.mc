@@ -70,7 +70,6 @@ module RouteManager {
         var bikeType        as BikeType;
         var personalBest    as Number;
         var weeklyBest      as Number;
-        var icon            as BitmapResource?;
 
         function initialize(tuple as SerializedRoute) {
             self.id             = tuple[ID]             as Number;
@@ -80,11 +79,6 @@ module RouteManager {
             self.personalBest   = tuple[PERSONAL_BEST]  as Number;
             self.weeklyBest     = tuple[WEEKLY_BEST]    as Number;
             self.id             = id;
-
-            var destination = id & 0x7F;
-            if (destination >= 0 and destination < ROUTE_RETURN) {
-                icon = ROUTE_ICONS_TABLE[destination];
-            }
         }
 
         function toTuple() as SerializedRoute {
@@ -166,8 +160,8 @@ module RouteManager {
             // Draw route icon from (locX;locY) based on id and biketype
 
             if      (bikeType == BIKE_MTB) {
+                // draw green diamond
                 dc.setColor(0x00AA55, Graphics.COLOR_TRANSPARENT);
-
                 dc.fillPolygon([
                     [locX + 0.500 * ICON_SIZE, locY - 0.100 * ICON_SIZE],
                     [locX + 1.100 * ICON_SIZE, locY + 0.500 * ICON_SIZE],
@@ -176,9 +170,8 @@ module RouteManager {
                 ] as Array<Point2D>);
             }
             else if (bikeType == BIKE_GRAVEL) {
+                // draw yellow hexagon
                 dc.setColor(0xFFAA00, Graphics.COLOR_TRANSPARENT);
-                // dc.fillRoundedRectangle(locX, locY, ICON_SIZE, ICON_SIZE, 0.1 * ICON_SIZE);
-
                 dc.fillPolygon([
                     [locX + 0.500 * ICON_SIZE, locY - 0.077 * ICON_SIZE],
                     [locX + 1.000 * ICON_SIZE, locY + 0.212 * ICON_SIZE],
@@ -193,9 +186,8 @@ module RouteManager {
                 dc.fillCircle(locX + ICON_SIZE / 2, locY + ICON_SIZE / 2, ICON_SIZE / 2);
             }
 
-            if (icon != null) {
-                dc.drawBitmap(locX - 0.046 * Screen.WIDTH + ICON_SIZE / 2, locY - 0.046 * Screen.WIDTH + ICON_SIZE / 2, icon);
-            }
+            var destination = ROUTE_ICONS_TABLE[id & 0x7F];
+            dc.drawBitmap(locX - 0.046 * Screen.WIDTH + ICON_SIZE / 2, locY - 0.046 * Screen.WIDTH + ICON_SIZE / 2, destination);
         }
     }
 

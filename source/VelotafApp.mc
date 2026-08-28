@@ -14,6 +14,7 @@ class VelotafApp extends Application.AppBase {
 
     (:release)
     function onStart(state as Dictionary?) as Void {
+        RouteManager.loadRoutes();
     }
 
     (:debug)
