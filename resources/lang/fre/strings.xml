@@ -5,6 +5,8 @@
     <string id="Resume">Reprendre</string>
     <string id="Save">Enregistrer</string>
     <string id="Discard">Abandonner</string>
+    <string id="Edit">Modifier le trajet</string>
+    <string id="Delete">Supprimer le trajet</string>
 
     <!-- Form titles -->
     <!-- $$$ Large -->

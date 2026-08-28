@@ -184,4 +184,12 @@ class StartDelegate extends WatchUi.BehaviorDelegate {
         switchToView(new ActivityView(route), new ActivityDelegate(session, route), SLIDE_LEFT);
         return true;
     }
+
+    public function onMenu() as Boolean {
+        if (view.selected >= RouteManager.routes.size()) { return false; }
+
+        var menu = new Rez.Menus.StartMenu();
+        switchToView(menu, new StartMenuDelegate(menu, RouteManager.routes[view.selected]), SLIDE_LEFT);
+        return true;
+    }
 }

@@ -128,10 +128,10 @@ class FormDelegate extends WatchUi.Menu2InputDelegate {
         var method = [:setDistance, :setAscent, :setDescent][field - FORM_DISTANCE];
         route.method(method).invoke(input);
 
-        if (field < FORM_END) {
-            field = (field + 1) as FormField;
-            initMenu();
-        }
+        field = (field + 1) as FormField;
+        if (field == FORM_END) { onBack(); return; }
+
+        initMenu();
     }
 
     public function getMenu() as CustomMenu {
@@ -167,10 +167,10 @@ class FormDelegate extends WatchUi.Menu2InputDelegate {
         }
 
         field = (field + 1) as FormField;
-        if (field == FORM_END) { onBack(); }
+        if (field == FORM_END) { onBack(); return; }
 
         initMenu();
-        switchToView(menu, self, SLIDE_DOWN);
+        if (field < FORM_DISTANCE_CONFIRM) { switchToView(menu, self, SLIDE_DOWN); }
     }
 
     public function onBack() as Void {
@@ -310,8 +310,9 @@ class NumInputDelegate extends WatchUi.BehaviorDelegate {
         var input = view.getInput().toNumber();
         if (input == null) { return true; }
 
+        popView(SLIDE_IMMEDIATE);
         callback.invoke(input);
-        return BehaviorDelegate.onBack();
+        return true;
     }
 }
 

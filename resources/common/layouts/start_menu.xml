@@ -1,0 +1,4 @@
+<menu2 id="StartMenu">
+    <icon-menu-item id="edit"       label="@Strings.Edit"       icon="@Drawables.Edit"/>
+    <icon-menu-item id="delete"     label="@Strings.Delete"     icon="@Drawables.Delete"/>
+</menu2>
