@@ -96,8 +96,8 @@ class FormDelegate extends WatchUi.Menu2InputDelegate {
             return;
         }
 
-        var options = {:titleItemHeight => (Screen.HEIGHT / 8) << 1};
-        menu = new CustomMenu((Screen.HEIGHT / 10) << 1, 0x000000, options);
+        var options = {:titleItemHeight => (Screen.HEIGHT / 10) << 1};
+        menu = new CustomMenu((Screen.HEIGHT / 12) << 1, 0x000000, options);
 
         if (field == FORM_DESTINATION) {
             menu.setTitle(new FormTitle(Rez.Strings.Destination));

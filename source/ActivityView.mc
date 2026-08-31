@@ -4,6 +4,7 @@ import Toybox.Graphics;
 import Toybox.ActivityRecording;
 import Toybox.Activity;
 import Toybox.Timer;
+import Toybox.Time;
 
 
 class ActivityView extends WatchUi.View {
@@ -18,10 +19,7 @@ class ActivityView extends WatchUi.View {
     }
 
     public function onLayout(dc as Dc) as Void {
-        // var info = Activity.getActivityInfo();
-        // var fontSmall   = loadResource(Rez.Fonts.Small) as FontReference;
         var fontMedium  = loadResource(Rez.Fonts.Medium) as FontReference;
-        // var fontLarge   = loadResource(Rez.Fonts.Large) as FontReference;
         var fontMonoS   = loadResource(Rez.Fonts.MonoS) as FontReference;
         // var fontMonoM   = loadResource(Rez.Fonts.MonoM) as FontReference;
         var fontMonoL   = loadResource(Rez.Fonts.MonoL) as FontReference;
@@ -34,7 +32,7 @@ class ActivityView extends WatchUi.View {
                 :font           => fontMedium,
                 :justification  => Graphics.TEXT_JUSTIFY_CENTER,
                 :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.34 * Screen.HEIGHT,
+                :locY           => 0.27 * Screen.HEIGHT,
             }),
 
             // time label
@@ -43,7 +41,16 @@ class ActivityView extends WatchUi.View {
                 :font           => fontMonoL,
                 :justification  => Graphics.TEXT_JUSTIFY_CENTER,
                 :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.48 * Screen.HEIGHT,
+                :locY           => 0.38 * Screen.HEIGHT,
+            }),
+
+            // daytime label
+            new Text({
+                :identifier     => :daytime,
+                :font           => fontMonoL,
+                :justification  => Graphics.TEXT_JUSTIFY_CENTER,
+                :locX           => 0.50 * Screen.WIDTH,
+                :locY           => 0.78 * Screen.HEIGHT,
             }),
 
             // personal best
@@ -52,7 +59,7 @@ class ActivityView extends WatchUi.View {
                 :font           => fontMonoS,
                 :justification  => Graphics.TEXT_JUSTIFY_CENTER,
                 :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.72 * Screen.HEIGHT,
+                :locY           => 0.58 * Screen.HEIGHT,
             }),
 
             // weekly best
@@ -61,7 +68,7 @@ class ActivityView extends WatchUi.View {
                 :font           => fontMonoS,
                 :justification  => Graphics.TEXT_JUSTIFY_CENTER,
                 :locX           => 0.50 * Screen.WIDTH,
-                :locY           => 0.81 * Screen.HEIGHT,
+                :locY           => 0.66 * Screen.HEIGHT,
             }),
         ]);
     }
@@ -79,9 +86,12 @@ class ActivityView extends WatchUi.View {
         }
 
         var info = Activity.getActivityInfo() as Activity.Info;
-
         (findDrawableById(:time) as Text)
             .setText(RouteManager.formatTime(info.timerTime as Number));
+        
+        var daytime = Time.Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        (findDrawableById(:daytime) as Text)
+            .setText(daytime.hour + ":" + daytime.min.format("%02d"));
 
         if (route.distance == 0) {
             var distance = info.elapsedDistance;
@@ -95,7 +105,7 @@ class ActivityView extends WatchUi.View {
 
         View.onUpdate(dc);
 
-        route.drawIcon(dc, 0.41 * Screen.WIDTH, 0.12 * Screen.HEIGHT);
+        route.drawIcon(dc, 0.41 * Screen.WIDTH, 0.05 * Screen.HEIGHT);
     }
 
     public function onHide() as Void {
